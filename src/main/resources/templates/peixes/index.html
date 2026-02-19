@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CRUD Peixes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta charset="UTF-8">
+</head>
+
+<body>
+<div class="container">
+<h1>Cadastro de Peixes</h1>
+
+<!-- FORM CRIAR (POST /peixes) -->
+<form th:action="@{/peixes}" method="post">
+
+    Nome:
+    <input type="text" name="nome" required>
+    Preco:
+    <input type="number" name="preco" required step="any">
+    Quantidade:
+    <input type="number" name="quantidade" required>
+    <button type="submit">Salvar</button>
+
+</form>
+
+<hr>
+
+<h2>Lista de Peixes</h2>
+
+<table border="0">
+
+<tr>
+    <th>ID</th>
+    <th>Nome</th>
+    <th>Preco</th>
+    <th>Quantidade</th>
+    <th>Acoes</th>
+</tr>
+
+<tr th:each="p : ${peixes}">
+
+    <td th:text="${p.id}"></td>
+    <td th:text="${p.nome}"></td>
+    <td th:text="${p.preco}"></td>
+    <td th:text="${p.quantidade}"></td>
+    <td>
+
+        <!-- EDITAR -->
+        <a th:href="@{/peixes/{id}(id=${p.id})}">
+            Editar
+        </a>
+
+        <!-- DELETE REAL -->
+        <form th:action="@{/peixes/{id}(id=${p.id})}"
+              method="post"
+              style="display:inline"
+              onsubmit="return confirm('Tem certeza?')"
+              class="outro">
+
+            <input type="hidden" name="_method" value="delete"/>
+
+            <button type="submit" class="delete-btn">Deletar</button>
+
+        </form>
+
+    </td>
+
+</tr>
+
+</table>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editar Peixe</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta charset="UTF-8">
+</head>
+<div class="container">
+<body>
+
+<h1>Editar Peixe</h1>
+
+<!-- FORM UPDATE (PUT /peixes/{id}) -->
+<form th:action="@{/peixes/{id}(id=${peixe.id})}" method="post">
+
+    <!-- ISSO TRANSFORMA EM PUT -->
+    <input type="hidden" name="_method" value="put"/>
+
+    <p>Nome: <span th:text="${peixe.nome}"></span></p>
+    <p>ID: <span th:text="${peixe.id}"></span></p>
+    <p>Preco: <span th:text="${peixe.preco}"></span></p>
+    <p>Quantidade: <span th:text="${peixe.quantidade}"></span></p>
+    Nome:
+
+    <input type="text"
+           name="nome"
+           th:value="${peixe.nome}"
+           required>
+    Preco:
+
+    <input type="number"
+           name="preco"
+           th:value="${peixe.preco}"
+           required
+           step="any">
+    Quantidade:
+
+    <input type="text"
+           name="quantidade"
+           th:value="${peixe.quantidade}"
+           required>
+    <br><br>
+
+    <button type="submit">Atualizar</button>
+
+</form>
+
+<br>
+
+<a href="/peixes" class="voltar">Voltar</a>
+</div>
+</body>
+</html>
